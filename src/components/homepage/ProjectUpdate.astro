@@ -3,9 +3,11 @@ import Layout from '../layout/Layout.astro';
 import Nav from '../layout/Nav.astro';
 import SkyBackdrop from '../visuals/SkyBackdrop.astro';
 import HorizonHero from './HorizonHero.astro';
-import { getLocaleFromUrl, getT } from '../../i18n/utils';
+import { getLocaleFromUrl, getT, localizedPath } from '../../i18n/utils';
 
-const t = getT(getLocaleFromUrl(Astro.url));
+const locale = getLocaleFromUrl(Astro.url);
+const t = getT(locale);
+const privacyUrl = localizedPath(locale, '/privacy/');
 ---
 
 <Layout
@@ -15,8 +17,9 @@ const t = getT(getLocaleFromUrl(Astro.url));
   <Nav slot="nav" compact />
   <SkyBackdrop />
   <HorizonHero update />
-  <footer slot="footer" class="text-center text-caption text-ink-soft px-6 py-6">
-    <a class="underline underline-offset-4" href="mailto:hello@syncologic.com">{t('update.privacy')}</a>
+  <footer slot="footer" class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-center text-caption text-ink-soft px-4 py-6">
+    <a class="underline underline-offset-4" href={privacyUrl}>{t('update.privacy')}</a>
+    <a class="underline underline-offset-4" href={`${privacyUrl}#unsubscribe`}>{t('privacy.unsubscribe.title')}</a>
   </footer>
 </Layout>
 

@@ -11,7 +11,7 @@
     "heroBody": "Syncologic is changing.\nDevelopment continues, with a focus on open source.",
     "heroBodyNote": "For now, there’s no release date.",
     "theme": "Switch theme",
-    "privacy": "Privacy and data requests"
+    "privacy": "Privacy"
   },
   "homepage": {
     "heroAudience": "No downloads. No reuploads.",
@@ -756,16 +756,23 @@
   "privacy": {
     "meta": {
       "title": "Privacy — Syncologic",
-      "description": "How Syncologic collects, stores, and uses the email and segmentation answers you give when you join the waitlist."
+      "description": "The waitlist is paused. Learn how we handle data already collected and how to unsubscribe."
     },
     "title": "Privacy",
-    "lastUpdated": "Last updated: 21 May 2026",
-    "intro": "Syncologic is pre-launch. The only personal data we collect right now is what you give us when you join the waitlist: your email and the segmentation answers you choose. This page tells you exactly what we keep, why, where, for how long, and how to remove it.",
+    "lastUpdated": "Last updated: 21 December 2026",
+    "intro": "The Syncologic waitlist is paused and closed to new signups. All data collected through the waitlist before the pause remains subject to the same terms described in this policy. The pause does not change how we may use your data, how long we keep it or your rights.",
+    "unsubscribe": {
+      "title": "Leave the waitlist",
+      "instructions": "To leave immediately, open an email from Syncologic, click the unsubscribe link in the footer and confirm.",
+      "fallback": "If you can’t find the message, email hello@syncologic.com from the address you signed up with. The link below opens a draft in your email app.",
+      "action": "Request removal by email",
+      "request": "Please remove this email address from the Syncologic waitlist."
+    },
     "sections": [
       {
         "title": "1. What we collect",
         "body": [
-          { "p": "When you join the waitlist:" },
+          { "p": "When you joined the waitlist, we collected the following data:" },
           { "list": [
             "Your email address.",
             "The segmentation answers you pick (use case, source provider, destination provider, estimated size).",
@@ -825,7 +832,7 @@
       {
         "title": "6. Voluntary nature and automated decisions",
         "body": [
-          { "p": "Providing your email and segmentation answers is voluntary. If you do not, you simply do not get added to the waitlist — no other consequence." },
+          { "p": "Providing your email address and segmentation answers was voluntary. The only consequence of not providing an email address was not joining the waitlist." },
           { "p": "We do not use automated decision-making or profiling that produces legal or significant effects on you. The segmentation answers are used only to prioritize what we build, not to make decisions about you individually." }
         ]
       },

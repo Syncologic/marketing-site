@@ -6,7 +6,7 @@ import vercel from '@astrojs/vercel';
 
 // Temporary redirects keep old bookmarks in the visitor's language.
 const previousPaths = [
-  'plans', 'pricing', 'developers', 'self-hosted', 'privacy', 'guides',
+  'plans', 'pricing', 'developers', 'self-hosted', 'guides',
   'guides/move-files-between-clouds-without-downloading',
   'guides/transfer-google-drive-to-onedrive',
   'use-cases/cloud-to-cloud-transfer', 'use-cases/business-cloud-migration',
