@@ -1,5 +1,5 @@
 import { Resend } from 'resend';
-import type { Locale } from '../i18n/utils';
+import { getT, type Locale } from '../i18n/utils';
 import { fakeResend } from './dev/fake-resend';
 
 const apiKey = import.meta.env.RESEND_API_KEY;
@@ -171,4 +171,18 @@ export async function sendWaitlistConfirmation(params: ConfirmationParams): Prom
       'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
     },
   });
+}
+
+export async function sendUnsubscribeLink(to: string, locale: Locale, token: string): Promise<void> {
+  const t = getT(locale);
+  const link = new URL('/api/waitlist/unsubscribe/', import.meta.env.PUBLIC_SITE_URL);
+  link.searchParams.set('token', token);
+  const { error } = await resend.emails.send({
+    from: fromEmail,
+    to,
+    subject: t('privacy.unsubscribe.subject'),
+    html: `<p>${htmlEscape(t('privacy.unsubscribe.message'))}</p>
+      <a href="${htmlEscape(link.href)}">${htmlEscape(t('privacy.unsubscribe.title'))}</a>`,
+  });
+  if (error) throw new Error('Unsubscribe link delivery failed');
 }

@@ -763,10 +763,14 @@
     "intro": "The Syncologic waitlist is paused and closed to new signups. All data collected through the waitlist before the pause remains subject to the same terms described in this policy. The pause does not change how we may use your data, how long we keep it or your rights.",
     "unsubscribe": {
       "title": "Leave the waitlist",
-      "instructions": "To leave immediately, open an email from Syncologic, click the unsubscribe link in the footer and confirm.",
-      "fallback": "If you can’t find the message, email hello@syncologic.com from the address you signed up with. The link below opens a draft in your email app.",
-      "action": "Request removal by email",
-      "request": "Please remove this email address from the Syncologic waitlist."
+      "action": "Open unsubscribe page",
+      "instructions": "Use the unsubscribe link in any Syncologic email to confirm your removal. If you no longer have it, you can get another link below.",
+      "label": "Email used to join the waitlist",
+      "send": "Send me the unsubscribe link",
+      "sent": "If this address is on the waitlist, check your inbox and spam folder for the link. Open it and confirm to unsubscribe.",
+      "failed": "We couldn’t complete your request. Please try again later.",
+      "subject": "Your Syncologic unsubscribe link",
+      "message": "To leave the Syncologic waitlist, open the link and confirm. If you didn’t request this, ignore this message."
     },
     "sections": [
       {
