@@ -4,6 +4,15 @@
     "tagline": "Move files between clouds without downloading them first.",
     "description": "Move files between clouds without downloading them first. Connect a source and destination, preview what will change, run the transfer, and get a clear report."
   },
+  "update": {
+    "heroHookLine": "Syncologic",
+    "heroAccent": "is evolving",
+    "heroAudience": "Open source",
+    "heroBody": "Syncologic is changing.\nDevelopment continues, with a focus on open source.",
+    "heroBodyNote": "For now, there’s no release date.",
+    "theme": "Switch theme",
+    "privacy": "Privacy and data requests"
+  },
   "homepage": {
     "heroAudience": "No downloads. No reuploads.",
     "openPromiseNote": "On early access release",

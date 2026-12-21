@@ -4,6 +4,15 @@
     "tagline": "Mova arquivos entre nuvens sem ter que baixar antes.",
     "description": "Mova arquivos entre nuvens sem baixá-los primeiro. Conecte uma origem e um destino, pré-visualize o que vai mudar, execute a transferência e receba um relatório claro."
   },
+  "update": {
+    "heroHookLine": "A Syncologic",
+    "heroAccent": "está evoluindo",
+    "heroAudience": "Código aberto",
+    "heroBody": "A Syncologic está passando por mudanças.\nO\u00a0desenvolvimento continua, com foco em código aberto.",
+    "heroBodyNote": "Por enquanto, sem previsão de lançamento.",
+    "theme": "Alternar tema",
+    "privacy": "Privacidade e solicitações sobre seus dados"
+  },
   "homepage": {
     "heroAudience": "Sem download. Sem reupload.",
     "openPromiseNote": "No lançamento do acesso antecipado",

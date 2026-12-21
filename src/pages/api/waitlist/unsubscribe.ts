@@ -10,11 +10,11 @@ const REMOVED_PAGE = (locale: Locale) => {
   const en = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><title>Removed</title>
     <style>body{font-family:Montserrat,sans-serif;color:#1C2B33;max-width:480px;margin:80px auto;padding:0 24px;line-height:1.5}</style>
     </head><body><h1 style="font-weight:500">You're removed from the list.</h1>
-    <p>If this was a mistake, just join again from the homepage.</p></body></html>`;
+    </body></html>`;
   const pt = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"/><title>Removido</title>
     <style>body{font-family:Montserrat,sans-serif;color:#1C2B33;max-width:480px;margin:80px auto;padding:0 24px;line-height:1.5}</style>
     </head><body><h1 style="font-weight:500">Você foi removido da lista.</h1>
-    <p>Se foi por engano, é só se inscrever de novo na página inicial.</p></body></html>`;
+    </body></html>`;
   return locale === 'pt-br' ? pt : en;
 };
 
