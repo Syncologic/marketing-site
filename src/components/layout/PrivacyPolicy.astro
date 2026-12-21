@@ -9,7 +9,6 @@ const locale = getLocaleFromUrl(Astro.url);
 const privacy = (locale === 'pt-br' ? ptBr : en).privacy;
 const { unsubscribe } = privacy;
 const SUPPORT_EMAIL = 'hello@syncologic.com';
-const mailto = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(unsubscribe.title)}&body=${encodeURIComponent(unsubscribe.request)}`;
 ---
 
 <Layout title={privacy.meta.title} description={privacy.meta.description}>
@@ -26,8 +25,7 @@ const mailto = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(unsubscribe
       <section id="unsubscribe" class="mb-12 scroll-mt-8" aria-labelledby="unsubscribe-title">
         <h2 id="unsubscribe-title" class="text-h2 font-display font-bold mb-4">{unsubscribe.title}</h2>
         <p class="text-body mb-4">{unsubscribe.instructions}</p>
-        <p class="text-body mb-4">{unsubscribe.fallback}</p>
-        <a class="text-[var(--brand-text)] underline underline-offset-4 font-semibold" href={mailto}>
+        <a class="text-[var(--brand-text)] underline underline-offset-4 font-semibold" href={`/api/waitlist/unsubscribe/?lang=${locale}`}>
           {unsubscribe.action}
         </a>
       </section>

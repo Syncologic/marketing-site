@@ -19,7 +19,7 @@ const privacyUrl = localizedPath(locale, '/privacy/');
   <HorizonHero update />
   <footer slot="footer" class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-center text-caption text-ink-soft px-4 py-6">
     <a class="underline underline-offset-4" href={privacyUrl}>{t('update.privacy')}</a>
-    <a class="underline underline-offset-4" href={`${privacyUrl}#unsubscribe`}>{t('privacy.unsubscribe.title')}</a>
+    <a class="underline underline-offset-4" href={`/api/waitlist/unsubscribe/?lang=${locale}`}>{t('privacy.unsubscribe.title')}</a>
   </footer>
 </Layout>
 
