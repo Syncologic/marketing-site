@@ -6,57 +6,111 @@ import { getLocaleFromUrl, getT } from '../../i18n/utils';
 
 const locale = getLocaleFromUrl(Astro.url);
 const t = getT(locale);
-const hookLine = t('homepage.heroHookLine');
+interface Props { update?: boolean }
+const { update = false } = Astro.props;
+const copy = update ? 'update' : 'homepage';
+const hookLine = t(`${copy}.heroHookLine`);
 const commaIdx = hookLine.lastIndexOf(',');
 const hookMain = commaIdx >= 0 ? hookLine.slice(0, commaIdx + 1) : hookLine;
-const hookFloat = commaIdx >= 0 ? hookLine.slice(commaIdx + 1).trim() : '';
+const hookFloat = update ? t('update.heroAccent') : commaIdx >= 0 ? hookLine.slice(commaIdx + 1).trim() : '';
 ---
 
-<section class="horizon-hero" data-reveal>
+<section class="horizon-hero" data-update={update || undefined} data-reveal={!update || undefined}>
   <div class="horizon-hero__inner">
     <div class="horizon-hero__copy">
-      <span class="horizon-hero__audience">{t('homepage.heroAudience')}</span>
+      {!update && (
+        <span class="horizon-hero__audience">{t('homepage.heroAudience')}</span>
+      )}
 
       <h1 class="horizon-hero__title font-display">
         {hookMain}{hookFloat && (
           <>
             {' '}
-            <span class="horizon-hero__hook-float">{hookFloat}</span>
+            <span class="horizon-hero__hook-float">
+              {hookFloat}
+              {update && (
+                <svg viewBox="0 0 400 24" aria-hidden="true" focusable="false">
+                  <path fill="currentColor" d="M2 18C82 1 257-5 395 11Q402 13 396 15C250 5 94 12 4 23Q-2 23 2 18Z" />
+                </svg>
+              )}
+            </span>
           </>
         )}
       </h1>
 
       <p class="horizon-hero__lead">
-        {t('homepage.heroBody')}
+        {t(`${copy}.heroBody`)}
       </p>
       <p class="horizon-hero__lead-note">
-        {t('homepage.heroBodyNote')}
+        {t(`${copy}.heroBodyNote`)}
       </p>
     </div>
 
-    <div class="horizon-hero__copy horizon-hero__copy--bottom">
-      <div class="horizon-hero__join" data-join-swap data-joined-state="cta">
-        <button type="button" class="horizon-hero__cta-btn" data-cta-trigger>
-          {t('waitlist.earlyAccessCta')}
-        </button>
-        <div class="horizon-hero__form-shadow">
-          <div class="horizon-hero__form glass" data-squircle data-squircle-radius="22">
-            <HeroEmailCapture />
+    {!update && (
+      <>
+        <div class="horizon-hero__copy horizon-hero__copy--bottom">
+          <div class="horizon-hero__join" data-join-swap data-joined-state="cta">
+            <button type="button" class="horizon-hero__cta-btn" data-cta-trigger>
+              {t('waitlist.earlyAccessCta')}
+            </button>
+            <div class="horizon-hero__form-shadow">
+              <div class="horizon-hero__form glass" data-squircle data-squircle-radius="22">
+                <HeroEmailCapture />
+              </div>
+            </div>
+            <div class="horizon-hero__joined">
+              <WaitlistJoinedCard />
+            </div>
           </div>
         </div>
-        <div class="horizon-hero__joined">
-          <WaitlistJoinedCard />
-        </div>
-      </div>
-    </div>
 
-    <div class="horizon-hero__promise">
-      <OpenPromise />
-    </div>
+        <div class="horizon-hero__promise">
+          <OpenPromise />
+        </div>
+      </>
+    )}
   </div>
 </section>
 
 <style>
+  .horizon-hero[data-update] {
+    display: grid;
+    align-items: center;
+    min-height: calc(100svh - 11.5rem);
+    padding: clamp(2rem, 6vh, 5rem) 0;
+  }
+  [data-update] .horizon-hero__title {
+    font-size: clamp(1.875rem, 10.4vw, 5.75rem);
+    line-height: 1.04;
+    margin-bottom: clamp(2.25rem, 5vw, 3.75rem);
+  }
+  [data-update] .horizon-hero__hook-float {
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+    position: relative;
+    animation: none;
+    color: light-dark(var(--sky-action), var(--brand-text));
+  }
+  [data-update] .horizon-hero__hook-float svg {
+    position: absolute;
+    width: 68%;
+    right: 3%;
+    top: 102%;
+    transform: rotate(-1deg);
+    color: light-dark(#50afff, #60acff);
+  }
+  [data-update] .horizon-hero__lead {
+    max-width: 52ch;
+    white-space: pre-line;
+    text-wrap: balance;
+    font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  }
+  [data-update] .horizon-hero__lead-note {
+    text-wrap: balance;
+    margin-top: 0.875rem;
+  }
+
   .horizon-hero {
     position: relative;
     padding: clamp(72px, 8vh, 96px) 0 clamp(120px, 15vh, 200px);

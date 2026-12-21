@@ -115,7 +115,7 @@ const packets = chips.flatMap((c, i) => {
     {chips.map(({ icon: Icon, label, hue }) => (
       <li class="cdp-stage__chip" data-squircle data-squircle-radius="14" style={`--chip-hue: ${hue};`}>
         <span class="cdp-stage__chip-icon" aria-hidden="true">
-          <Icon size={16} strokeWidth={1.75} />
+          <Icon size={16} />
         </span>
         <span class="cdp-stage__chip-label">{label}</span>
       </li>

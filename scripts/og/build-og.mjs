@@ -26,18 +26,11 @@ const fonts = [
   { name: 'Schibsted Grotesk', data: fontExtra, weight: 800, style: 'normal' },
 ];
 
-function splitHookline(line) {
-  const commaIdx = line.lastIndexOf(',');
-  if (commaIdx < 0) return [line, null];
-  return [line.slice(0, commaIdx + 1).trim(), line.slice(commaIdx + 1).trim()];
-}
-
 function h(type, props, ...children) {
   return { type, props: { ...props, children: children.length === 1 ? children[0] : children } };
 }
 
-function buildTree({ wordmark, hook, audience, url }) {
-  const [line1, line2] = splitHookline(hook);
+function buildTree({ wordmark, line1, line2, audience, url }) {
 
   return h(
     'div',
@@ -154,14 +147,16 @@ async function render(locale, content) {
 
 await render('en', {
   wordmark: 'Syncologic',
-  hook: enJson.homepage.heroHookLine,
-  audience: enJson.homepage.heroAudience,
+  line1: enJson.update.heroHookLine,
+  line2: enJson.update.heroAccent,
+  audience: enJson.update.heroAudience,
   url: 'syncologic.com',
 });
 
 await render('pt-br', {
   wordmark: 'Syncologic',
-  hook: ptJson.homepage.heroHookLine,
-  audience: ptJson.homepage.heroAudience,
+  line1: ptJson.update.heroHookLine,
+  line2: ptJson.update.heroAccent,
+  audience: ptJson.update.heroAudience,
   url: 'syncologic.com',
 });
