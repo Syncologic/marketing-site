@@ -65,6 +65,14 @@ describe('waitlist unsubscribe', () => {
     }
   });
 
+  it('preserves the POST origin without forwarding the token URL', async () => {
+    query.maybeSingle.mockResolvedValueOnce({ data: { locale: 'en' } });
+    for (const search of ['', '?token=' + token]) {
+      const response = await GET(context(search));
+      expect(response.headers.get('referrer-policy')).toBe('strict-origin');
+    }
+  });
+
   it('offers link recovery without claiming removal on a public visit', async () => {
     const html = await (await GET(context('?lang=pt-br'))).text();
     expect(html).toContain('Receber link de cancelamento');
