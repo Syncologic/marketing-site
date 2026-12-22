@@ -48,6 +48,18 @@ describe('waitlist unsubscribe', () => {
     expect(send).not.toHaveBeenCalled();
   });
 
+  it('logs the failing stage without logging provider data', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      budget.mockRejectedValueOnce(new Error(email));
+      const response = await POST(context('', { action: 'recover', email }));
+      expect(response.status).toBe(503);
+      expect(log.mock.calls).toEqual([['Waitlist unsubscribe service unavailable', 'Redis IP limit']]);
+    } finally {
+      log.mockRestore();
+    }
+  });
+
   it('accepts only the configured preview host among Vercel origins', async () => {
     vi.stubEnv('VERCEL_ENV', 'preview');
     vi.stubEnv('VERCEL_URL', 'example-preview.vercel.app');

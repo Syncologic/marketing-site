@@ -3,7 +3,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 const DEV_FALLBACK_SECRET = 'dev-only-not-secret-' + 'd'.repeat(48);
 
 export function getSecret(): string {
-  const s = import.meta.env.WAITLIST_TOKEN_SECRET;
+  const s = process.env.WAITLIST_TOKEN_SECRET || import.meta.env.WAITLIST_TOKEN_SECRET;
   if (s) return s;
   if (import.meta.env.DEV) return DEV_FALLBACK_SECRET;
   throw new Error('WAITLIST_TOKEN_SECRET is required');

@@ -2,8 +2,8 @@ import { Resend } from 'resend';
 import { getT, type Locale } from '../i18n/utils';
 import { fakeResend } from './dev/fake-resend';
 
-const apiKey = import.meta.env.RESEND_API_KEY;
-const fromEmail = import.meta.env.RESEND_FROM_EMAIL || 'Syncologic <onboarding@resend.dev>';
+const apiKey = process.env.RESEND_API_KEY || import.meta.env.RESEND_API_KEY;
+const fromEmail = process.env.RESEND_FROM_EMAIL || import.meta.env.RESEND_FROM_EMAIL || 'Syncologic <onboarding@resend.dev>';
 
 function buildResend(): Resend {
   if (apiKey) return new Resend(apiKey);
@@ -175,7 +175,7 @@ export async function sendWaitlistConfirmation(params: ConfirmationParams): Prom
 
 export async function sendUnsubscribeLink(to: string, locale: Locale, token: string): Promise<void> {
   const t = getT(locale);
-  const link = new URL('/api/waitlist/unsubscribe/', import.meta.env.PUBLIC_SITE_URL);
+  const link = new URL('/api/waitlist/unsubscribe/', process.env.PUBLIC_SITE_URL || import.meta.env.PUBLIC_SITE_URL);
   link.searchParams.set('token', token);
   const { error } = await resend.emails.send({
     from: fromEmail,
