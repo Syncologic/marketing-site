@@ -193,7 +193,7 @@
     --cloud-shadow: rgb(15 20 40 / 0.6);
     --cloud-stroke: rgb(220 230 255 / 0.20);
     --sun-glow: oklch(0.82 0.10 280);
-    --brand-text: #1C6BCC;
+    --brand-text: #7cbaff;
     --sky-bloom: color-mix(in srgb, white 10%, var(--sky-horizon));
     --text-error: #FF8A95;
   }
@@ -221,7 +221,7 @@
   --cloud-shadow: rgb(15 20 40 / 0.6);
   --cloud-stroke: rgb(220 230 255 / 0.20);
   --sun-glow: oklch(0.82 0.10 280);
-  --brand-text: #1C6BCC;
+  --brand-text: #7cbaff;
   --sky-bloom: color-mix(in srgb, white 10%, var(--sky-horizon));
 }
 

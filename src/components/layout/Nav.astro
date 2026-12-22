@@ -3,6 +3,9 @@ import { Languages, ChevronDown } from '@lucide/astro';
 import GithubIcon from '../ui/GithubIcon.astro';
 import { getLocaleFromUrl, getT, localizedPath, pathWithoutLocale } from '../../i18n/utils';
 
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+
 const GITHUB_URL = 'https://github.com/syncologic';
 
 const locale = getLocaleFromUrl(Astro.url);
@@ -25,7 +28,7 @@ const positionClass = isGuide ? 'absolute' : 'fixed';
       <span class="text-xl lg:text-h2 font-bold tracking-tight leading-none text-[var(--brand-text)]">{t('site.name')}</span>
     </a>
 
-    <ul class="nav-center hidden lg:flex items-center gap-1 list-none p-0 m-0">
+    {!compact && <ul class="nav-center hidden lg:flex items-center gap-1 list-none p-0 m-0">
       <li style="position: relative;">
         <button
           type="button"
@@ -36,7 +39,7 @@ const positionClass = isGuide ? 'absolute' : 'fixed';
           aria-controls="uc-menu"
         >
           <span>{t('nav.useCases')}</span>
-          <ChevronDown size={14} strokeWidth={2} aria-hidden="true" />
+          <ChevronDown size={14} aria-hidden="true" />
         </button>
         <ul
           id="uc-menu"
@@ -70,7 +73,7 @@ const positionClass = isGuide ? 'absolute' : 'fixed';
       <li>
         <a href={localizedPath(locale, '/developers')} class="nav-link">{t('nav.developers')}</a>
       </li>
-    </ul>
+    </ul>}
 
     <div class="flex items-center gap-2 sm:gap-3 ml-auto">
       <div data-lang-switcher style="position: relative;">
@@ -83,7 +86,7 @@ const positionClass = isGuide ? 'absolute' : 'fixed';
           aria-controls="lang-menu"
           aria-label={t('language.label')}
         >
-          <Languages size={19} strokeWidth={1.8} />
+          <Languages size={19} />
         </button>
         <ul
           id="lang-menu"
@@ -106,7 +109,7 @@ const positionClass = isGuide ? 'absolute' : 'fixed';
               role="menuitem"
             >
               <span>{t('language.en')}</span>
-              {locale === 'en' && <span aria-hidden="true" class="text-[var(--sky-action)]">✓</span>}
+              {locale === 'en' && <span aria-hidden="true" class="text-[var(--brand-text)]">✓</span>}
             </a>
           </li>
           <li>
@@ -121,7 +124,7 @@ const positionClass = isGuide ? 'absolute' : 'fixed';
               role="menuitem"
             >
               <span>{t('language.pt-br')}</span>
-              {locale === 'pt-br' && <span aria-hidden="true" class="text-[var(--sky-action)]">✓</span>}
+              {locale === 'pt-br' && <span aria-hidden="true" class="text-[var(--brand-text)]">✓</span>}
             </a>
           </li>
         </ul>
@@ -139,8 +142,8 @@ const positionClass = isGuide ? 'absolute' : 'fixed';
         id="theme-toggle"
         type="button"
         class="theme-toggle relative inline-flex items-center justify-center w-11 h-11 lg:w-9 lg:h-9 rounded-input cursor-pointer transition-colors"
-        aria-label="Switch theme"
-        title="Switch sky"
+        aria-label={t('update.theme')}
+        title={t('update.theme')}
       >
         <svg data-theme-icon="sun" class="theme-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4" />
@@ -155,6 +158,12 @@ const positionClass = isGuide ? 'absolute' : 'fixed';
 </header>
 
 <style>
+  @media (max-width: 439px) {
+    nav { gap: 0; padding-inline: 10px; }
+    nav > a { gap: 4px; }
+    nav > div { gap: 0; }
+    nav > a span { font-size: 16px; }
+  }
   .nav-bg {
     position: absolute;
     inset: 0;
@@ -265,13 +274,11 @@ const positionClass = isGuide ? 'absolute' : 'fixed';
         try { localStorage.setItem('sky-theme', next); } catch {}
       };
 
-      // @ts-expect-error startViewTransition is not in stable TS DOM yet
       if (reduced.matches || typeof document.startViewTransition !== 'function') {
         commit();
         return;
       }
 
-      // @ts-expect-error startViewTransition is not in stable TS DOM yet
       document.startViewTransition(commit);
     });
 

@@ -4,6 +4,15 @@
     "tagline": "Mova arquivos entre nuvens sem ter que baixar antes.",
     "description": "Mova arquivos entre nuvens sem baixá-los primeiro. Conecte uma origem e um destino, pré-visualize o que vai mudar, execute a transferência e receba um relatório claro."
   },
+  "update": {
+    "heroHookLine": "A Syncologic",
+    "heroAccent": "está evoluindo",
+    "heroAudience": "Código aberto",
+    "heroBody": "A Syncologic está passando por mudanças.\nO\u00a0desenvolvimento continua, com foco em código aberto.",
+    "heroBodyNote": "Por enquanto, sem previsão de lançamento.",
+    "theme": "Alternar tema",
+    "privacy": "Privacidade"
+  },
   "homepage": {
     "heroAudience": "Sem download. Sem reupload.",
     "openPromiseNote": "No lançamento do acesso antecipado",
@@ -747,16 +756,27 @@
   "privacy": {
     "meta": {
       "title": "Privacidade — Syncologic",
-      "description": "Como a Syncologic coleta, armazena e usa o e-mail e as respostas de segmentação que você fornece ao entrar na lista de espera."
+      "description": "A lista de espera está suspensa. Consulte as condições aplicáveis aos dados já coletados e saiba como cancelar sua inscrição."
     },
     "title": "Privacidade",
-    "lastUpdated": "Atualizado em 21 de maio de 2026",
-    "intro": "A Syncologic ainda está em pré-lançamento. Os únicos dados pessoais que coletamos hoje são os que você nos dá ao entrar na lista de espera: seu e-mail e as respostas de segmentação que você escolher. Esta página explica exatamente o que guardamos, por quê, onde, por quanto tempo e como remover.",
+    "lastUpdated": "Atualizado em 21 de dezembro de 2026",
+    "intro": "A lista de espera da Syncologic está suspensa e não aceita novas inscrições. Todos os dados coletados por meio da lista até a suspensão continuam sujeitos às mesmas condições descritas nesta política. A suspensão não altera as finalidades de uso, os prazos de retenção nem os seus direitos.",
+    "unsubscribe": {
+      "title": "Sair da lista de espera",
+      "action": "Abrir página de cancelamento",
+      "instructions": "Use o link de cancelamento em qualquer e-mail da Syncologic e confirme a saída. Se perdeu o link, você pode receber outro abaixo.",
+      "label": "E-mail usado na inscrição",
+      "send": "Receber link de cancelamento",
+      "sent": "Se o endereço estiver na lista, procure o link na caixa de entrada ou no spam. Abra o link e confirme a saída.",
+      "failed": "Não foi possível concluir o pedido. Tente novamente mais tarde.",
+      "subject": "Seu link de cancelamento da Syncologic",
+      "message": "Para sair da lista de espera da Syncologic, abra o link e confirme. Se você não fez esse pedido, ignore esta mensagem."
+    },
     "sections": [
       {
         "title": "1. O que coletamos",
         "body": [
-          { "p": "Quando você entra na lista de espera:" },
+          { "p": "No momento da inscrição, coletamos os seguintes dados:" },
           { "list": [
             "Seu e-mail.",
             "As respostas de segmentação que você marca (caso de uso, provedor de origem, provedor de destino, tamanho estimado).",
@@ -816,7 +836,7 @@
       {
         "title": "6. Caráter voluntário e decisões automatizadas",
         "body": [
-          { "p": "Fornecer seu e-mail e respostas de segmentação é voluntário. Se você não fornecer, simplesmente não entra na lista de espera — nenhuma outra consequência." },
+          { "p": "O fornecimento do e-mail e das respostas de segmentação era voluntário. A única consequência de não fornecer o e-mail era não entrar na lista de espera." },
           { "p": "Não usamos decisões automatizadas nem profiling que produzam efeitos legais ou significativos sobre você. As respostas de segmentação são usadas apenas para priorizar o que construímos, não para tomar decisões sobre você individualmente." }
         ]
       },

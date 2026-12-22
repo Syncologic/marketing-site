@@ -4,6 +4,15 @@
     "tagline": "Move files between clouds without downloading them first.",
     "description": "Move files between clouds without downloading them first. Connect a source and destination, preview what will change, run the transfer, and get a clear report."
   },
+  "update": {
+    "heroHookLine": "Syncologic",
+    "heroAccent": "is evolving",
+    "heroAudience": "Open source",
+    "heroBody": "Syncologic is changing.\nDevelopment continues, with a focus on open source.",
+    "heroBodyNote": "For now, there’s no release date.",
+    "theme": "Switch theme",
+    "privacy": "Privacy"
+  },
   "homepage": {
     "heroAudience": "No downloads. No reuploads.",
     "openPromiseNote": "On early access release",
@@ -747,16 +756,27 @@
   "privacy": {
     "meta": {
       "title": "Privacy — Syncologic",
-      "description": "How Syncologic collects, stores, and uses the email and segmentation answers you give when you join the waitlist."
+      "description": "The waitlist is paused. Learn how we handle data already collected and how to unsubscribe."
     },
     "title": "Privacy",
-    "lastUpdated": "Last updated: 21 May 2026",
-    "intro": "Syncologic is pre-launch. The only personal data we collect right now is what you give us when you join the waitlist: your email and the segmentation answers you choose. This page tells you exactly what we keep, why, where, for how long, and how to remove it.",
+    "lastUpdated": "Last updated: 21 December 2026",
+    "intro": "The Syncologic waitlist is paused and closed to new signups. All data collected through the waitlist before the pause remains subject to the same terms described in this policy. The pause does not change how we may use your data, how long we keep it or your rights.",
+    "unsubscribe": {
+      "title": "Leave the waitlist",
+      "action": "Open unsubscribe page",
+      "instructions": "Use the unsubscribe link in any Syncologic email to confirm your removal. If you no longer have it, you can get another link below.",
+      "label": "Email used to join the waitlist",
+      "send": "Send me the unsubscribe link",
+      "sent": "If this address is on the waitlist, check your inbox and spam folder for the link. Open it and confirm to unsubscribe.",
+      "failed": "We couldn’t complete your request. Please try again later.",
+      "subject": "Your Syncologic unsubscribe link",
+      "message": "To leave the Syncologic waitlist, open the link and confirm. If you didn’t request this, ignore this message."
+    },
     "sections": [
       {
         "title": "1. What we collect",
         "body": [
-          { "p": "When you join the waitlist:" },
+          { "p": "When you joined the waitlist, we collected the following data:" },
           { "list": [
             "Your email address.",
             "The segmentation answers you pick (use case, source provider, destination provider, estimated size).",
@@ -816,7 +836,7 @@
       {
         "title": "6. Voluntary nature and automated decisions",
         "body": [
-          { "p": "Providing your email and segmentation answers is voluntary. If you do not, you simply do not get added to the waitlist — no other consequence." },
+          { "p": "Providing your email address and segmentation answers was voluntary. The only consequence of not providing an email address was not joining the waitlist." },
           { "p": "We do not use automated decision-making or profiling that produces legal or significant effects on you. The segmentation answers are used only to prioritize what we build, not to make decisions about you individually." }
         ]
       },
