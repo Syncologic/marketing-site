@@ -1,31 +1,37 @@
 # Syncologic Marketing Site
 
-Public marketing site for **Syncologic** — move files between clouds without downloading them first.
+[Syncologic](https://syncologic.com/) is still in active development, with a focus on open source. There’s no release date yet.
 
-This repository contains the homepage, use-case landing pages, pricing page, and SEO guides that drive waitlist signups ahead of the product launch.
+The site currently shows a short project update in [English](https://syncologic.com/) and [Brazilian Portuguese](https://syncologic.com/pt-br/). Former marketing URLs redirect to the update in the visitor’s language. The previous pages are preserved in [`src/previous-pages/`](./src/previous-pages/).
+
+Waitlist signups are paused. The [privacy policy](https://syncologic.com/privacy/) still applies to data already collected. Existing subscribers can [request a personal unsubscribe link](https://syncologic.com/api/waitlist/unsubscribe/?lang=en) and confirm removal.
 
 ## Stack
 
 - **[Astro](https://astro.build/)** — static-first site framework with content collections
 - **[Tailwind CSS](https://tailwindcss.com/)** — utility-first styling, extended with the design tokens defined in [`DESIGN.md`](./DESIGN.md)
-- **MDX** — content authoring for use-case pages and guides
+- **MDX** — archived use-case content and guides
 - **[Supabase](https://supabase.com/)** — Postgres-backed waitlist storage
-- **[Resend](https://resend.com/)** — transactional email
-- **Vercel** — hosting (with `@astrojs/vercel` adapter), Vercel Analytics, and Vercel KV for rate limiting
+- **[Resend](https://resend.com/)** — unsubscribe emails
+- **Vercel** — hosting (with `@astrojs/vercel` adapter), Vercel Analytics, and Upstash Redis for rate limiting
 - **i18n** — English (default) and Brazilian Portuguese (`/pt-br/`)
 
 ## Local development
 
-Requires Node 20+ and Docker.
+Use Node.js 22.12+ and npm 9.6.5+ to run the public pages locally.
 
 ```bash
-npm install
-cp .env.example .env       # ships pre-filled — no edits needed
-npm run db:start           # boots local Supabase (Postgres + PostgREST + Studio)
-npm run dev                # http://localhost:4321
+npm ci
+npm run dev
 ```
 
-Supabase runs for real (Docker). KV rate-limiting uses an in-memory store; Resend is faked — sent emails land in `.local/dev-emails/*.html`.
+Open [localhost:4321](http://localhost:4321/) or [localhost:4321/pt-br/](http://localhost:4321/pt-br/). Run `npm test`, `npm run lint` and `npm run build` to check the project.
+
+### Testing unsubscribe locally
+
+Only the database integration requires Docker. Check available disk space before starting the local Supabase stack with `npm run db:start`. If you don’t already have a `.env` file, copy `.env.example` to `.env` before starting the dev server.
+
+Use test data and leave Redis and Resend credentials unset. In development, rate limits then use an in-memory store and emails are saved to `.local/dev-emails/*.html`. Stop Supabase with `npm run db:stop` when finished.
 
 See [`CONTRIBUTING.md`](./CONTRIBUTING.md) for the full workflow and per-service commands.
 
@@ -34,8 +40,9 @@ See [`CONTRIBUTING.md`](./CONTRIBUTING.md) for the full workflow and per-service
 ```
 src/
 ├── pages/                  # routes (English at root, Portuguese under /pt-br/)
+├── previous-pages/         # former marketing routes, outside Astro’s public routes
 ├── content/                # MDX content collections for use-case pages and guides
-├── components/             # layout, UI primitives, marketing sections, hero
+├── components/             # project update, privacy policy, shared UI and archived sections
 ├── i18n/                   # UI string dictionaries
 ├── lib/                    # Supabase + Resend + rate-limit clients
 └── styles/                 # global CSS and Tailwind entry
