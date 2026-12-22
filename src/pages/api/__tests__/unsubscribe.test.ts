@@ -60,6 +60,25 @@ describe('waitlist unsubscribe', () => {
     }
   });
 
+  it('keeps subscriber data and tokens out of Supabase and Resend logs', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      const error = new Error(email + token);
+      query.maybeSingle.mockResolvedValueOnce({ error })
+        .mockResolvedValueOnce({ data: { email, locale: 'en', unsubscribe_token: token } });
+      send.mockRejectedValueOnce(error);
+      const recover = () => POST(context('', { action: 'recover', email }));
+      expect((await recover()).status).toBe(503);
+      expect((await recover()).status).toBe(200);
+      expect(log.mock.calls).toEqual([
+        ['Waitlist unsubscribe: Supabase recovery lookup failed'],
+        ['Waitlist unsubscribe: Resend delivery failed'],
+      ]);
+    } finally {
+      log.mockRestore();
+    }
+  });
+
   it('accepts only the configured preview host among Vercel origins', async () => {
     vi.stubEnv('VERCEL_ENV', 'preview');
     vi.stubEnv('VERCEL_URL', 'example-preview.vercel.app');

@@ -131,7 +131,7 @@ async function recoverLink(request: Request, locale: Locale, email: string) {
     try {
       await sendUnsubscribeLink(data.email, data.locale, data.unsubscribe_token);
     } catch {
-      console.error('Waitlist unsubscribe link delivery failed');
+      console.error('Waitlist unsubscribe: Resend delivery failed');
     }
   }
   return linkPage(locale, 'sent');
@@ -218,14 +218,20 @@ export const POST = protectedRoute(async ({ request, url }) => {
     .is('removed_at', null)
     .maybeSingle();
 
-  if (result.error) return linkPage(pageLocale(request, url), 'failed');
+  if (result.error) {
+    console.error('Waitlist unsubscribe: Supabase removal lookup failed');
+    return linkPage(pageLocale(request, url), 'failed');
+  }
   if (result.data) {
     const { error } = await supabase
       .from('waitlist')
       .update({ removed_at: new Date().toISOString() })
       .eq('id', result.data.id)
       .is('removed_at', null);
-    if (error) return linkPage(result.data.locale, 'failed');
+    if (error) {
+      console.error('Waitlist unsubscribe: Supabase removal update failed');
+      return linkPage(result.data.locale, 'failed');
+    }
     return htmlResponse(REMOVED_PAGE((result.data.locale as Locale) ?? 'en'));
   }
 

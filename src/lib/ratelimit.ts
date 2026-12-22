@@ -3,8 +3,8 @@ import { createHash } from 'node:crypto';
 import { getSecret } from './hmac';
 import { createDevKv } from './dev/in-memory-kv';
 
-const kvUrl = process.env.KV_REST_API_URL || import.meta.env.KV_REST_API_URL;
-const kvToken = process.env.KV_REST_API_TOKEN || import.meta.env.KV_REST_API_TOKEN;
+const kvUrl = import.meta.env.KV_REST_API_URL;
+const kvToken = import.meta.env.KV_REST_API_TOKEN;
 
 type KvLike = {
   incr(key: string): Promise<number>;
