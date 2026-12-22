@@ -62,7 +62,8 @@ function htmlEscape(s: string): string {
 function htmlResponse(html: string, status = 200): Response {
   return new Response(html, {
     status,
-    headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'no-referrer', 'x-robots-tag': 'noindex' },
+    // Preserve Origin for Astro’s form check without exposing the unsubscribe token in Referer.
+    headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'strict-origin', 'x-robots-tag': 'noindex' },
   });
 }
 
