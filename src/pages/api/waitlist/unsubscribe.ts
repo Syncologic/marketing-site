@@ -112,18 +112,26 @@ async function recoverLink(request: Request, locale: Locale, email: string) {
   if (!parsed.success) return linkPage(locale);
   const address = parsed.data;
   const { incrementCounter, hashIp } = await import('../../../lib/ratelimit');
-  const count = await incrementCounter(`rl:unsub-link:${hashIp(address.toLowerCase())}`, 3600);
+  const count = await incrementCounter(`rl:unsub-link:${hashIp(address.toLowerCase())}`, 3600)
+    .catch(() => null);
+  if (count === null) {
+    console.error('Waitlist unsubscribe: Redis address limit failed');
+    return linkPage(locale, 'failed');
+  }
   if (count > 3) return linkPage(locale, 'sent');
   const { supabase } = await import('../../../lib/supabase');
   const { data, error } = await supabase.from('waitlist').select('email, unsubscribe_token, locale')
     .eq('email', address).is('removed_at', null).maybeSingle();
-  if (error) return linkPage(locale, 'failed');
+  if (error) {
+    console.error('Waitlist unsubscribe: Supabase recovery lookup failed');
+    return linkPage(locale, 'failed');
+  }
   if (data && isValidToken(data.unsubscribe_token)) {
     const { sendUnsubscribeLink } = await import('../../../lib/resend');
     try {
       await sendUnsubscribeLink(data.email, data.locale, data.unsubscribe_token);
     } catch {
-      console.error('Waitlist unsubscribe link delivery failed');
+      console.error('Waitlist unsubscribe: Resend delivery failed');
     }
   }
   return linkPage(locale, 'sent');
@@ -143,13 +151,26 @@ async function lookupLocale(token: string): Promise<Locale> {
 function protectedRoute(handler: APIRoute): APIRoute {
   return async (context) => {
     const { request, url } = context;
+    let stage = 'Redis initialization';
     try {
       const { checkUnsubBudget, getClientIp, hashIp } = await import('../../../lib/ratelimit');
-      const budget = await checkUnsubBudget(hashIp(getClientIp(request)));
+      stage = 'WAITLIST_TOKEN_SECRET';
+      const ipHash = hashIp(getClientIp(request));
+      stage = 'Redis IP limit';
+      const budget = await checkUnsubBudget(ipHash);
       if (!budget.ok) return htmlResponse(TOO_MANY_PAGE(preferredLocale(request)), 429);
+      stage = 'request processing';
       return await handler(context);
-    } catch {
-      console.error('Waitlist unsubscribe service unavailable');
+    } catch (error) {
+      // Only log known configuration errors. Provider messages may contain personal data.
+      const known = [
+        'KV_REST_API_URL and KV_REST_API_TOKEN are required',
+        'WAITLIST_TOKEN_SECRET is required',
+        'SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required',
+        'RESEND_API_KEY is required',
+      ];
+      const reason = error instanceof Error && known.includes(error.message) ? error.message : stage;
+      console.error('Waitlist unsubscribe service unavailable', reason);
       return linkPage(pageLocale(request, url), 'failed');
     }
   };
@@ -197,14 +218,20 @@ export const POST = protectedRoute(async ({ request, url }) => {
     .is('removed_at', null)
     .maybeSingle();
 
-  if (result.error) return linkPage(pageLocale(request, url), 'failed');
+  if (result.error) {
+    console.error('Waitlist unsubscribe: Supabase removal lookup failed');
+    return linkPage(pageLocale(request, url), 'failed');
+  }
   if (result.data) {
     const { error } = await supabase
       .from('waitlist')
       .update({ removed_at: new Date().toISOString() })
       .eq('id', result.data.id)
       .is('removed_at', null);
-    if (error) return linkPage(result.data.locale, 'failed');
+    if (error) {
+      console.error('Waitlist unsubscribe: Supabase removal update failed');
+      return linkPage(result.data.locale, 'failed');
+    }
     return htmlResponse(REMOVED_PAGE((result.data.locale as Locale) ?? 'en'));
   }
 
